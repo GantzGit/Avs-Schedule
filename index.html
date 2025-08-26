@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Avalanche Home Games</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6;
+        }
+        .container {
+            max-width: 100%;
+            overflow-x: auto;
+        }
+        .game-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 0.75rem;
+        }
+        .game-table th, .game-table td {
+            padding: 1rem;
+            text-align: left;
+            white-space: nowrap;
+        }
+        .game-table thead th {
+            font-weight: 700;
+            background-color: #1f2937;
+            color: #fff;
+        }
+        .game-table tbody tr {
+            transition: all 0.2s ease-in-out;
+            cursor: pointer;
+            border-radius: 0.5rem;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+        .game-table tbody tr:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .weekday {
+            color: #2563eb; /* Blue */
+            font-weight: 600;
+        }
+        .weekend {
+            color: #ef4444; /* Red */
+            font-weight: 600;
+        }
+        
+        /* Retain subtle row colors for month */
+        .month-sep { background-color: #fed7aa; }
+        .month-oct { background-color: #fcd34d; }
+        .month-nov { background-color: #a7f3d0; }
+        .month-dec { background-color: #93c5fd; }
+        .month-jan { background-color: #c4b5fd; }
+        .month-feb { background-color: #fecaca; }
+        .month-mar { background-color: #e2e8f0; }
+        .month-apr { background-color: #bbf7d0; }
+
+    </style>
+</head>
+<body class="p-4 sm:p-8 md:p-12">
+    <div class="container mx-auto bg-white rounded-xl shadow-2xl p-6 sm:p-10">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-center mb-2 text-gray-800">Colorado Avalanche</h1>
+        <h2 class="text-xl sm:text-2xl text-center mb-8 text-gray-600">2025-2026 Home Game Schedule</h2>
+
+        <div class="overflow-x-auto">
+            <table class="game-table w-full">
+                <thead>
+                    <tr>
+                        <th class="rounded-tl-xl">Game Type</th>
+                        <th>Day</th>
+                        <th>Date</th>
+                        <th>Opponent</th>
+                        <th>Time (MT)</th>
+                        <th>Avg. Resale Price (Est.)</th>
+                        <th class="rounded-tr-xl">Seats</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="month-sep" onclick="openGoogleForm('Preseason', 'Sep 21, 2025', 'Utah Mammoth')">
+                        <td class="rounded-bl-xl">Preseason</td>
+                        <td class="weekend">Sunday</td>
+                        <td>Sep 21, 2025</td>
+                        <td>Utah Mammoth</td>
+                        <td>6:30 PM</td>
+                        <td>$20 - $35</td>
+                        <td class="rounded-br-xl">Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-sep" onclick="openGoogleForm('Preseason', 'Sep 27, 2025', 'Dallas Stars')">
+                        <td>Preseason</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Sep 27, 2025</td>
+                        <td>Dallas Stars</td>
+                        <td>5:00 PM</td>
+                        <td>$25 - $40</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-sep" onclick="openGoogleForm('Preseason', 'Sep 30, 2025', 'Vegas Golden Knights')">
+                        <td>Preseason</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Sep 30, 2025</td>
+                        <td>Vegas Golden Knights</td>
+                        <td>6:00 PM</td>
+                        <td>$30 - $45</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-oct" onclick="openGoogleForm('Regular Season', 'Oct 9, 2025', 'Utah Mammoth')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Oct 9, 2025</td>
+                        <td>Utah Mammoth</td>
+                        <td>7:00 PM</td>
+                        <td>$50 - $70</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-oct" onclick="openGoogleForm('Regular Season', 'Oct 11, 2025', 'Dallas Stars')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Oct 11, 2025</td>
+                        <td>Dallas Stars</td>
+                        <td>7:00 PM</td>
+                        <td>$60 - $80</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-oct" onclick="openGoogleForm('Regular Season', 'Oct 18, 2025', 'Boston Bruins')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Oct 18, 2025</td>
+                        <td>Boston Bruins</td>
+                        <td>7:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-oct" onclick="openGoogleForm('Regular Season', 'Oct 23, 2025', 'Carolina Hurricanes')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Oct 23, 2025</td>
+                        <td>Carolina Hurricanes</td>
+                        <td>7:00 PM</td>
+                        <td>$55 - $75</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-oct" onclick="openGoogleForm('Regular Season', 'Oct 28, 2025', 'New Jersey Devils')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Oct 28, 2025</td>
+                        <td>New Jersey Devils</td>
+                        <td>7:00 PM</td>
+                        <td>$60 - $80</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 4, 2025', 'Tampa Bay Lightning')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Nov 4, 2025</td>
+                        <td>Tampa Bay Lightning</td>
+                        <td>7:30 PM</td>
+                        <td>$75 - $95</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 11, 2025', 'Anaheim Ducks')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Nov 11, 2025</td>
+                        <td>Anaheim Ducks</td>
+                        <td>7:30 PM</td>
+                        <td>$65 - $85</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 13, 2025', 'Buffalo Sabres')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Nov 13, 2025</td>
+                        <td>Buffalo Sabres</td>
+                        <td>7:00 PM</td>
+                        <td>$60 - $80</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 16, 2025', 'New York Islanders')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Sunday</td>
+                        <td>Nov 16, 2025</td>
+                        <td>New York Islanders</td>
+                        <td>7:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 20, 2025', 'New York Rangers')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Nov 20, 2025</td>
+                        <td>New York Rangers</td>
+                        <td>7:00 PM</td>
+                        <td>$75 - $95</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 26, 2025', 'San Jose Sharks')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Wednesday</td>
+                        <td>Nov 26, 2025</td>
+                        <td>San Jose Sharks</td>
+                        <td>7:00 PM</td>
+                        <td>$80 - $110</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-nov" onclick="openGoogleForm('Regular Season', 'Nov 29, 2025', 'Montreal Canadiens')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Nov 29, 2025</td>
+                        <td>Montreal Canadiens</td>
+                        <td>1:00 PM</td>
+                        <td>$85 - $115</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 2, 2025', 'Vancouver Canucks')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Dec 2, 2025</td>
+                        <td>Vancouver Canucks</td>
+                        <td>7:00 PM</td>
+                        <td>$60 - $80</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 11, 2025', 'Florida Panthers')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Dec 11, 2025</td>
+                        <td>Florida Panthers</td>
+                        <td>7:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 13, 2025', 'Nashville Predators')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Dec 13, 2025</td>
+                        <td>Nashville Predators</td>
+                        <td>7:00 PM</td>
+                        <td>$65 - $85</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 19, 2025', 'Winnipeg Jets')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Friday</td>
+                        <td>Dec 19, 2025</td>
+                        <td>Winnipeg Jets</td>
+                        <td>7:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 23, 2025', 'Utah Mammoth')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Dec 23, 2025</td>
+                        <td>Utah Mammoth</td>
+                        <td>7:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 29, 2025', 'Los Angeles Kings')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Monday</td>
+                        <td>Dec 29, 2025</td>
+                        <td>Los Angeles Kings</td>
+                        <td>7:00 PM</td>
+                        <td>$55 - $75</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-dec" onclick="openGoogleForm('Regular Season', 'Dec 31, 2025', 'St. Louis Blues')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Wednesday</td>
+                        <td>Dec 31, 2025</td>
+                        <td>St. Louis Blues</td>
+                        <td>7:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 8, 2026', 'Ottawa Senators')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Jan 8, 2026</td>
+                        <td>Ottawa Senators</td>
+                        <td>7:00 PM</td>
+                        <td>$75 - $95</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 10, 2026', 'Columbus Blue Jackets')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Jan 10, 2026</td>
+                        <td>Columbus Blue Jackets</td>
+                        <td>2:00 PM</td>
+                        <td>$80 - $100</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 12, 2026', 'Toronto Maple Leafs')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Monday</td>
+                        <td>Jan 12, 2026</td>
+                        <td>Toronto Maple Leafs</td>
+                        <td>8:00 PM</td>
+                        <td>$75 - $95</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 16, 2026', 'Nashville Predators')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Friday</td>
+                        <td>Jan 16, 2026</td>
+                        <td>Nashville Predators</td>
+                        <td>7:00 PM</td>
+                        <td>$80 - $100</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 19, 2026', 'Washington Capitals')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Monday</td>
+                        <td>Jan 19, 2026</td>
+                        <td>Washington Capitals</td>
+                        <td>2:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 21, 2026', 'Anaheim Ducks')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Wednesday</td>
+                        <td>Jan 21, 2026</td>
+                        <td>Anaheim Ducks</td>
+                        <td>7:00 PM</td>
+                        <td>$55 - $75</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-jan" onclick="openGoogleForm('Regular Season', 'Jan 23, 2026', 'Philadelphia Flyers')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Friday</td>
+                        <td>Jan 23, 2026</td>
+                        <td>Philadelphia Flyers</td>
+                        <td>7:00 PM</td>
+                        <td>$65 - $85</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-feb" onclick="openGoogleForm('Regular Season', 'Feb 2, 2026', 'Detroit Red Wings')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Monday</td>
+                        <td>Feb 2, 2026</td>
+                        <td>Detroit Red Wings</td>
+                        <td>7:00 PM</td>
+                        <td>$75 - $95</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-feb" onclick="openGoogleForm('Regular Season', 'Feb 4, 2026', 'San Jose Sharks')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Wednesday</td>
+                        <td>Feb 4, 2026</td>
+                        <td>San Jose Sharks</td>
+                        <td>7:00 PM</td>
+                        <td>$50 - $70</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-feb" onclick="openGoogleForm('Regular Season', 'Feb 26, 2026', 'Minnesota Wild')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Feb 26, 2026</td>
+                        <td>Minnesota Wild</td>
+                        <td>7:00 PM</td>
+                        <td>$75 - $95</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-feb" onclick="openGoogleForm('Regular Season', 'Feb 28, 2026', 'Chicago Blackhawks')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Feb 28, 2026</td>
+                        <td>Chicago Blackhawks</td>
+                        <td>4:00 PM</td>
+                        <td>$65 - $85</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-mar" onclick="openGoogleForm('Regular Season', 'Mar 8, 2026', 'Minnesota Wild')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Sunday</td>
+                        <td>Mar 8, 2026</td>
+                        <td>Minnesota Wild</td>
+                        <td>12:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-mar" onclick="openGoogleForm('Regular Season', 'Mar 10, 2026', 'Edmonton Oilers')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Tuesday</td>
+                        <td>Mar 10, 2026</td>
+                        <td>Edmonton Oilers</td>
+                        <td>8:00 PM</td>
+                        <td>$85 - $115</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-mar" onclick="openGoogleForm('Regular Season', 'Mar 16, 2026', 'Pittsburgh Penguins')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Monday</td>
+                        <td>Mar 16, 2026</td>
+                        <td>Pittsburgh Penguins</td>
+                        <td>7:30 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-mar" onclick="openGoogleForm('Regular Season', 'Mar 18, 2026', 'Dallas Stars')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Wednesday</td>
+                        <td>Mar 18, 2026</td>
+                        <td>Dallas Stars</td>
+                        <td>7:30 PM</td>
+                        <td>$80 - $100</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-mar" onclick="openGoogleForm('Regular Season', 'Mar 28, 2026', 'Winnipeg Jets')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Mar 28, 2026</td>
+                        <td>Winnipeg Jets</td>
+                        <td>5:00 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-mar" onclick="openGoogleForm('Regular Season', 'Mar 30, 2026', 'Calgary Flames')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Monday</td>
+                        <td>Mar 30, 2026</td>
+                        <td>Calgary Flames</td>
+                        <td>6:30 PM</td>
+                        <td>$65 - $85</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-apr" onclick="openGoogleForm('Regular Season', 'Apr 1, 2026', 'Vancouver Canucks')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Wednesday</td>
+                        <td>Apr 1, 2026</td>
+                        <td>Vancouver Canucks</td>
+                        <td>6:30 PM</td>
+                        <td>$60 - $80</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-apr" onclick="openGoogleForm('Regular Season', 'Apr 5, 2026', 'St. Louis Blues')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Sunday</td>
+                        <td>Apr 5, 2026</td>
+                        <td>St. Louis Blues</td>
+                        <td>7:30 PM</td>
+                        <td>$70 - $90</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-apr" onclick="openGoogleForm('Regular Season', 'Apr 9, 2026', 'Calgary Flames')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Apr 9, 2026</td>
+                        <td>Calgary Flames</td>
+                        <td>7:00 PM</td>
+                        <td>$80 - $110</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-apr" onclick="openGoogleForm('Regular Season', 'Apr 11, 2026', 'Vegas Golden Knights')">
+                        <td>Regular Season</td>
+                        <td class="weekend">Saturday</td>
+                        <td>Apr 11, 2026</td>
+                        <td>Vegas Golden Knights</td>
+                        <td>6:00 PM</td>
+                        <td>$80 - $110</td>
+                        <td>Sec 360, Row 6, 1-2</td>
+                    </tr>
+                    <tr class="month-apr" onclick="openGoogleForm('Regular Season', 'Apr 16, 2026', 'Seattle Kraken')">
+                        <td>Regular Season</td>
+                        <td class="weekday">Thursday</td>
+                        <td>Apr 16, 2026</td>
+                        <td>Seattle Kraken</td>
+                        <td>8:30 PM</td>
+                        <td>$60 - $80</td>
+                        <td class="rounded-br-xl">Sec 360, Row 6, 1-2</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+    <script>
+        // Function to construct and open the Google Form URL
+        function openGoogleForm(gameType, date, opponent) {
+            // This is the URL of your Google Form
+            const FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdqQh9F7wLairV8phfJM4GijNLruqDyoxEPxZyB8WgI6PK0FQ/viewform";
+
+            // These are the specific entry IDs for your form's questions.
+            // These IDs correspond to the questions "Game Type", "Date", "Opponent", and "Average Resale Price".
+            const ENTRY_ID_GAME_TYPE = "1407114211";
+            const ENTRY_ID_DATE = "1217101134";
+            const ENTRY_ID_OPPONENT = "182323465";
+
+            // Encode the values to be safe for a URL
+            const encodedGameType = encodeURIComponent(gameType);
+            const encodedDate = encodeURIComponent(date); // Passing the full date string as text
+            const encodedOpponent = encodeURIComponent(opponent);
+
+            // Construct the pre-filled URL
+            const prefilledUrl = `${FORM_URL}?entry.${ENTRY_ID_GAME_TYPE}=${encodedGameType}&entry.${ENTRY_ID_DATE}=${encodedDate}&entry.${ENTRY_ID_OPPONENT}=${encodedOpponent}`;
+
+            // Open the URL in a new tab
+            window.open(prefilledUrl, '_blank');
+        }
+    </script>
+</body>
+</html>
